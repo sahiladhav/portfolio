@@ -62,10 +62,10 @@ export default function GrowthTree() {
         <div ref={containerRef} className="relative w-full max-w-5xl mx-auto py-20 px-6">
             {/* SVG Line - Center */}
             <div className="absolute top-0 left-6 md:left-1/2 md:-translate-x-1/2 h-full w-1 z-0">
-                <div className="w-full h-full bg-[#E8E1D5]/20 rounded-full" />
+                <div className="w-full h-full bg-feature-text/20 rounded-full" />
                 <motion.div
                     style={{ scaleY: scrollYProgress, originY: 0 }}
-                    className="absolute top-0 left-0 w-full bg-[#E8E1D5] rounded-full"
+                    className="absolute top-0 left-0 w-full bg-feature-text rounded-full"
                 />
             </div>
 
@@ -83,23 +83,23 @@ export default function GrowthTree() {
                                 transition={{ duration: 0.6, delay: index * 0.1 }}
                                 className={`w-full md:w-1/2 pl-12 md:pl-0 ${isLeft ? 'md:pr-24 md:text-right' : 'md:order-last md:pl-24 md:text-left'}`}
                             >
-                                <span className="text-xs font-black uppercase tracking-[0.2em] text-[#E8E1D5]/60 mb-2 block">
+                                <span className="text-xs font-black uppercase tracking-[0.2em] text-feature-text/60 mb-2 block">
                                     {item.year}
                                 </span>
-                                <h3 className="text-2xl md:text-3xl font-black text-[#E8E1D5] mb-2 uppercase tracking-tighter">
+                                <h3 className="text-2xl md:text-3xl font-black text-feature-text mb-2 uppercase tracking-tighter">
                                     {item.title}
                                 </h3>
-                                <div className="text-[#E8E1D5]/80 text-sm font-bold uppercase tracking-widest mb-4">
+                                <div className="text-feature-text/80 text-sm font-bold uppercase tracking-widest mb-4">
                                     {item.subtitle}
                                 </div>
-                                <p className="text-[#E8E1D5]/70 text-lg md:text-xl font-light leading-relaxed">
+                                <p className="text-feature-text/70 text-lg md:text-xl font-light leading-relaxed">
                                     {item.description}
                                 </p>
                             </motion.div>
 
                             {/* Center Node */}
-                            <div className="absolute left-6 md:left-1/2 -translate-x-1/2 flex items-center justify-center w-4 h-4 rounded-full bg-[#E8E1D5] shadow-[0_0_20px_rgba(232,225,213,0.5)] z-20">
-                                <div className="w-2 h-2 rounded-full bg-[#3B5249]" />
+                            <div className="absolute left-6 md:left-1/2 -translate-x-1/2 flex items-center justify-center w-4 h-4 rounded-full bg-feature-text shadow-[0_0_20px_rgba(232,225,213,0.5)] z-20">
+                                <div className="w-2 h-2 rounded-full bg-feature" />
                             </div>
 
                             {/* Empty Side for Balance on Desktop */}

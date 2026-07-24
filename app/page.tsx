@@ -10,15 +10,6 @@ import ProjectGrid from '@/components/ProjectGrid';
 import ContactForm from '@/components/ContactForm';
 import Interests from '@/components/Interests';
 
-// Skills Category color mapping - Earthy tones
-const categoryColors: Record<string, { bg: string; text: string; border: string }> = {
-  'Processes': { bg: 'bg-[#A8B5A0]/20', text: 'text-[#3B5249]', border: 'border-[#A8B5A0]' },
-  'Product': { bg: 'bg-[#A8B5A0]/20', text: 'text-[#3B5249]', border: 'border-[#A8B5A0]' },
-  'Programming': { bg: 'bg-[#D4C5A9]/30', text: 'text-[#3B5249]', border: 'border-[#D4C5A9]' },
-  'Database': { bg: 'bg-[#A8B5A0]/30', text: 'text-[#3B5249]', border: 'border-[#A8B5A0]' },
-  'Tools': { bg: 'bg-[#D4C5A9]/20', text: 'text-[#3B5249]', border: 'border-[#D4C5A9]' }
-};
-
 export default function Home() {
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState('');
@@ -58,58 +49,41 @@ export default function Home() {
   const { contact } = portfolioData;
 
   return (
-    <main className="bg-[#E8E1D5] min-h-screen">
+    <main className="bg-bg min-h-screen">
       <Header />
 
       {/* HERO SECTION */}
-      <section id="home" className="relative flex items-center justify-center min-h-screen overflow-hidden snap-start">
-        <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center px-6 md:px-12 py-12">
-          {/* Profile Image Column */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="lg:col-span-5 flex justify-center lg:justify-end"
-          >
-            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
-              <div className="relative w-full h-full rounded-full overflow-hidden border-[3px] border-[#3B5249] shadow-2xl bg-white/10 group">
-                <Image
-                  src={portfolioData.profileImage}
-                  alt="Sahil Adhav"
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  priority
-                />
-              </div>
-            </div>
-          </motion.div>
-
+      <section id="home" className="relative flex items-center justify-center min-h-screen overflow-hidden">
+        <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center px-6 md:px-12 py-24 lg:py-12">
           {/* Text Content Column */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-8"
+            className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-8 order-last lg:order-first"
           >
-            <div className="space-y-2">
-              <h1 className="text-[3.5rem] md:text-[4.5rem] lg:text-[5.5rem] font-bold text-[#3B5249] leading-tight tracking-tight">
+            <div className="space-y-3">
+              <p className="text-xs md:text-sm font-bold uppercase tracking-[0.3em] text-text/50">
+                Portfolio
+              </p>
+              <h1 className="text-[3.25rem] md:text-[4.5rem] lg:text-[5.5rem] font-bold text-text leading-[0.95] tracking-tight">
                 Sahil Adhav
               </h1>
-              <div className="text-[1.25rem] md:text-[1.5rem] lg:text-[1.75rem] text-[#3B5249]/80 font-medium">
-                Aspiring <span className="font-bold text-[#3B5249]">{displayedText}</span>
-                <span className="w-1 h-6 bg-[#3B5249] inline-block ml-1 animate-pulse" />
+              <div className="text-[1.25rem] md:text-[1.5rem] lg:text-[1.75rem] text-text/80 font-medium pt-1">
+                Aspiring <span className="font-bold text-text">{displayedText}</span>
+                <span className="w-1 h-6 bg-text inline-block ml-1 animate-pulse align-middle" />
               </div>
             </div>
 
-            <p className="text-[1rem] md:text-[1.125rem] lg:text-[1.25rem] text-[#3B5249]/70 max-w-2xl leading-relaxed">
-              Bridging product and operations — turning complex problems into shipped, measurable solutions.<br />
-              Targeting <span className="font-bold text-[#3B5249]">Full-Time Roles | May 2027 Graduate</span>.
+            <p className="text-[1rem] md:text-[1.125rem] lg:text-[1.25rem] text-text/70 max-w-2xl leading-relaxed">
+              Bridging product and operations to turn complex problems into shipped, measurable solutions.<br />
+              Targeting <span className="font-bold text-text">Full-Time Roles | May 2027 Graduate</span>.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4 w-full">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2 w-full">
               <a
                 href="#projects"
-                className="px-8 py-3.5 bg-[#3B5249] text-white font-bold rounded-lg hover:bg-[#2D3E35] transition-all shadow-lg text-[14px]"
+                className="px-8 py-3.5 bg-accent text-on-accent font-bold rounded-lg hover:bg-accent-hover transition-all shadow-lg text-[14px]"
               >
                 View My Work
               </a>
@@ -117,27 +91,50 @@ export default function Home() {
                 href={portfolioData.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-8 py-3.5 bg-[#4A6359] text-white font-bold rounded-lg hover:bg-[#3B5249] transition-all shadow-lg text-[14px]"
+                className="px-8 py-3.5 bg-text/5 text-text font-bold rounded-lg border border-text/10 hover:bg-text/10 transition-all text-[14px]"
               >
                 View Resume
               </a>
               <a
                 href="#contact"
-                className="px-8 py-3.5 border-2 border-[#3B5249] text-[#3B5249] font-bold rounded-lg hover:bg-[#3B5249]/5 transition-all text-[14px]"
+                className="px-8 py-3.5 border-2 border-accent text-accent font-bold rounded-lg hover:bg-accent/10 transition-all text-[14px]"
               >
-                Let's Connect
+                Let&apos;s Connect
               </a>
+            </div>
+          </motion.div>
+
+          {/* Portrait Column — editorial, contained, generous whitespace */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
+            <div className="relative">
+              {/* Soft offset panel adds depth without a hard frame */}
+              <div className="absolute -inset-3 md:-inset-4 rounded-[2.4rem] bg-sage/15 translate-x-3 translate-y-3 -z-10" />
+              <div className="relative w-60 md:w-72 lg:w-80 aspect-[4/5] rounded-[2rem] overflow-hidden border border-text/10 shadow-xl group">
+                <Image
+                  src={portfolioData.profileImage}
+                  alt="Sahil Adhav"
+                  fill
+                  className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
+                  priority
+                />
+              </div>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* ABOUT SECTION */}
-      <section id="about" className="section-container bg-[#3B5249] text-[#E8E1D5] snap-start min-h-screen">
+      {/* ABOUT SECTION — feature block */}
+      <section id="about" className="section-container bg-feature text-feature-text min-h-screen">
         <div className="max-w-7xl mx-auto w-full px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 1 }}
             className="mb-16"
           >
@@ -152,19 +149,21 @@ export default function Home() {
       </section>
 
       {/* PROJECTS SECTION */}
-      <div id="projects" className="bg-[#E8E1D5]">
+      <div id="projects" className="bg-bg">
         <div className="max-w-7xl mx-auto w-full px-6 pt-24 mb-12">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            className="text-display text-[#3B5249]"
+            viewport={{ once: true }}
+            className="text-display text-text"
           >
             FEATURED PROJECTS
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            className="text-[#3B5249]/60 text-sm md:text-base mt-2"
+            viewport={{ once: true }}
+            className="text-text/60 text-sm md:text-base mt-2"
           >
             Product Development, Operations Excellence and Data Analysis
           </motion.p>
@@ -174,76 +173,76 @@ export default function Home() {
       </div>
 
       {/* SKILLS SECTION */}
-      <section id="skills" className="section-container bg-white/40 backdrop-blur-sm snap-start min-h-screen">
+      <section id="skills" className="section-container bg-bg-alt min-h-screen">
         <div className="max-w-7xl mx-auto w-full px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             className="mb-12"
           >
-            <h2 className="text-display text-[#3B5249] mb-4">TECHNICAL TOOLKIT</h2>
+            <h2 className="text-display text-text mb-4">TECHNICAL TOOLKIT</h2>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {portfolioData.skills.map((section, idx) => {
-              const colors = categoryColors[section.category] || categoryColors['Tools'];
-              return (
-                <motion.div
-                  key={section.category}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.1 }}
-                  className="p-8 bg-[#E8E1D5]/20 border border-[#D4C5A9]/30 rounded-2xl hover:border-[#3B5249]/30 transition-colors group"
-                >
-                  <h3 className="text-xl font-bold text-[#3B5249] mb-6 uppercase tracking-widest">
-                    {section.category}
-                  </h3>
-                  <div className="grid grid-cols-2 lg:grid-cols-3 gap-y-4 gap-x-6">
-                    {section.items.map((skill) => {
-                      const skillName = typeof skill === 'string' ? skill : skill.name;
-                      const skillIcon = typeof skill !== 'string' ? skill.icon : null;
+            {portfolioData.skills.map((section, idx) => (
+              <motion.div
+                key={section.category}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1 }}
+                className="p-8 bg-surface/50 border border-border/10 rounded-2xl hover:border-accent/30 transition-colors group"
+              >
+                <h3 className="text-xl font-bold text-text mb-6 uppercase tracking-widest">
+                  {section.category}
+                </h3>
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-y-4 gap-x-6">
+                  {section.items.map((skill) => {
+                    const skillName = typeof skill === 'string' ? skill : skill.name;
+                    const skillIcon = typeof skill !== 'string' ? skill.icon : null;
 
-                      return (
-                        <div
-                          key={skillName}
-                          className="flex items-center gap-3 py-1 group/skill transition-all duration-300 hover:translate-x-1 cursor-default"
-                        >
-                          {skillIcon && (
-                            <div className="w-5 h-5 flex-shrink-0 flex items-center justify-center">
-                              <img
-                                src={skillIcon.startsWith('/') ? skillIcon : `https://cdn.simpleicons.org/${skillIcon}`}
-                                alt=""
-                                className="w-full h-full object-contain opacity-90 group-hover/skill:opacity-100 transition-opacity"
-                                onError={(e) => {
-                                  e.currentTarget.style.display = 'none';
-                                  e.currentTarget.parentElement!.style.display = 'none';
-                                }}
-                              />
-                            </div>
-                          )}
-                          <span className="text-xs md:text-sm font-medium text-[#3B5249]/80 group-hover/skill:text-[#3B5249] leading-tight">
-                            {skillName}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </motion.div>
-              );
-            })}
+                    return (
+                      <div
+                        key={skillName}
+                        className="flex items-center gap-3 py-1 group/skill transition-all duration-300 hover:translate-x-1 cursor-default"
+                      >
+                        {skillIcon && (
+                          <div className="w-5 h-5 flex-shrink-0 flex items-center justify-center">
+                            <img
+                              src={skillIcon.startsWith('/') ? skillIcon : `https://cdn.simpleicons.org/${skillIcon}`}
+                              alt=""
+                              className="w-full h-full object-contain opacity-90 group-hover/skill:opacity-100 transition-opacity"
+                              onError={(e) => {
+                                e.currentTarget.style.display = 'none';
+                                e.currentTarget.parentElement!.style.display = 'none';
+                              }}
+                            />
+                          </div>
+                        )}
+                        <span className="text-xs md:text-sm font-medium text-text/80 group-hover/skill:text-text leading-tight">
+                          {skillName}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* INTERESTS SECTION */}
-      <section id="interests" className="section-container snap-start min-h-screen">
+      <section id="interests" className="section-container min-h-screen">
         <div className="max-w-7xl mx-auto w-full px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             className="mb-12"
           >
-            <h2 className="text-display text-[#3B5249] mb-4">BEYOND THE WORKSPACE</h2>
+            <h2 className="text-display text-text mb-4">BEYOND THE WORKSPACE</h2>
           </motion.div>
 
           <Interests />
@@ -251,24 +250,25 @@ export default function Home() {
       </section>
 
       {/* CONTACT SECTION */}
-      <section id="contact" className="section-container bg-[#D4C5A9]/50 snap-start min-h-screen">
+      <section id="contact" className="section-container bg-bg-alt min-h-screen">
         <div className="max-w-7xl mx-auto w-full px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <div>
               <motion.h2
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                className="text-display text-[#3B5249] mb-8"
+                viewport={{ once: true }}
+                className="text-display text-text mb-8"
               >
-                LET'S CONNECT
+                LET&apos;S CONNECT
               </motion.h2>
-              <p className="text-lg text-[#3B5249]/70 mb-12 max-w-md">
+              <p className="text-lg text-text/70 mb-12 max-w-md">
                 Interested in collaboration or have a question? Leave a message below or reach out via social channels.
               </p>
 
               <div className="space-y-6">
-                <a href={`mailto:${contact.email}`} className="flex items-center gap-4 text-[#3B5249] hover:translate-x-2 transition-transform group">
-                  <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:bg-[#3B5249] group-hover:text-white transition-colors">
+                <a href={`mailto:${contact.email}`} className="flex items-center gap-4 text-text hover:translate-x-2 transition-transform group">
+                  <div className="w-12 h-12 bg-surface rounded-full flex items-center justify-center shadow-lg group-hover:bg-accent group-hover:text-on-accent transition-colors">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                   </div>
                   <div>
@@ -284,7 +284,7 @@ export default function Home() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg text-[#3B5249] hover:bg-[#3B5249] hover:text-white transition-all hover:-translate-y-1"
+                      className="w-12 h-12 bg-surface rounded-full flex items-center justify-center shadow-lg text-text hover:bg-accent hover:text-on-accent transition-all hover:-translate-y-1"
                       aria-label={link.platform}
                     >
                       {link.platform === 'LinkedIn' && <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>}
@@ -298,13 +298,14 @@ export default function Home() {
             </div>
 
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
               transition={{ delay: 0.2 }}
               className="w-full"
             >
-              <div className="bg-white p-10 rounded-3xl shadow-2xl border border-[#3B5249]/5 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-[#3B5249]/5 rounded-bl-full -mr-16 -mt-16" />
+              <div className="bg-surface p-10 rounded-3xl shadow-2xl border border-border/10 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-bl-full -mr-16 -mt-16" />
                 <ContactForm />
               </div>
             </motion.div>
@@ -312,9 +313,9 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="py-12 bg-[#3B5249] text-[#E8E1D5]/40 text-center border-t border-[#E8E1D5]/5">
+      <footer className="py-12 bg-feature text-feature-text/40 text-center border-t border-feature-text/10">
         <p className="text-xs uppercase tracking-widest font-bold">
-          &copy; {new Date().getFullYear()} Sahil Adhav & bull; Built with Next.js & Framer Motion
+          &copy; {new Date().getFullYear()} Sahil Adhav &bull; Built with Next.js &amp; Framer Motion
         </p>
       </footer>
     </main>

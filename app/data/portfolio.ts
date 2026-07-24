@@ -4,9 +4,11 @@ export interface Project {
     category: string;
     images: string[];
     summary: string;
-    challenge: string;
-    solution: string;
-    impact: string;
+    // Either prose (split into bullets automatically) or an explicit list of
+    // bullets when the copy contains punctuation that shouldn't be split on.
+    challenge: string | string[];
+    solution: string | string[];
+    impact: string | string[];
     highlights: string[];
     techStack: string[];
     githubUrl?: string;
@@ -19,6 +21,32 @@ export const portfolioData = {
     resumeUrl: "https://drive.google.com/file/d/117bXu0bI0lZyFGVzSTPkunNHjJVR05kb/view?usp=share_link", // Add your resume to public/Resume_of_Sahil_Adhav.pdf
     projects: [
         {
+            id: 5,
+            title: "AI Lease Red-Flag Reviewer",
+            category: "AI Product & Development",
+            images: [
+                "/images/projects/project-5/image1.png",
+                "/images/projects/project-5/image2.png",
+                "/images/projects/project-5/image3.png"
+            ],
+            summary: "Built and shipped a live AI web app that turns a pasted or uploaded lease into the clauses worth a second look, ranked by risk, each with a plain-English meaning, why it matters, and a question to ask before signing. It flags for review and never gives legal advice.",
+            challenge: [
+                "Signing a lease is often a first-time renter's biggest financial commitment, and almost nobody understands what they're agreeing to",
+                "Leases are long, dense, and written to protect the landlord"
+            ],
+            solution: [
+                "Built and shipped a live AI web app that turns a pasted or uploaded lease into the clauses worth a second look, ranked by risk, each with a plain-English meaning, why it matters, and a question to ask before signing. It flags for review and never gives legal advice."
+            ],
+            impact: [
+                "Grounded the build in user research and a full PRD, and made a deliberate scope call: turned down a landlord-facing version that would have worked against the renters it's built for",
+                "Calibrated the AI against a two-sided test set (a predatory lease and a fair one), which revealed it was scoring clauses by topic instead of actual risk; retuned the model and added schema validation and retry handling so unreliable output never reaches the user"
+            ],
+            highlights: [],
+            techStack: ["Next.js", "TypeScript", "Claude Code", "Google Gemini API", "Vercel", "Git", "v0", "Notion"],
+            demoUrl: "https://leasereviewer.vercel.app",
+            githubUrl: "https://github.com/sahiladhav/lease-reviewer"
+        },
+        {
             id: 4,
             title: "AI Beginner Gym Plan Generator",
             category: "AI Product & Development",
@@ -28,7 +56,10 @@ export const portfolioData = {
                 "/images/projects/project-4/image3.png"
             ],
             summary: "Built and shipped a live, AI-powered web app that turns three simple questions (goal, weekly availability, experience level) into a safe, encouraging beginner starting plan, with built-in guardrails against extreme diet or overtraining advice.",
-            challenge: "Gym beginners often quit early — they don't know how to start, overdo it, get sore, and stop. Existing apps overwhelm rather than gently onboard them.",
+            challenge: [
+                "Gym beginners often quit early because they don't know how to start, overdo it, get sore, and stop",
+                "Existing apps overwhelm rather than gently onboard them"
+            ],
             solution: "Built and shipped a live, AI-powered web app that turns three simple questions (goal, weekly availability, experience level) into a safe, encouraging beginner starting plan, with built-in guardrails against extreme diet or overtraining advice.",
             impact: "Shipped end-to-end from prototype to production; diagnosed and fixed a real production failure by re-architecting the AI integration from a vendor gateway to a direct API call with securely managed environment variables, then redesigned the interface using a safe Git feature-branch workflow.",
             highlights: [],

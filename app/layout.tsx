@@ -10,8 +10,12 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Sahil Adhav's Portfolio",
-  description: "Sahil Adhav — Bridging product and operations. Aspiring Product Manager & Product Marketing Manager.",
+  description: "Sahil Adhav: bridging product and operations. Aspiring Product Manager & Product Marketing Manager.",
 };
+
+// Runs before first paint: applies the saved theme, else the system preference.
+// Prevents a light/dark flash on load.
+const themeInit = `(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -19,7 +23,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+      </head>
       <body
         className={`${inter.variable} antialiased min-h-screen flex flex-col`}
       >

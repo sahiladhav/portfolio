@@ -62,7 +62,7 @@ export default function ContactForm() {
         <form onSubmit={handleSubmit} className="space-y-6 w-full">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <label htmlFor="name" className="block text-[10px] font-black uppercase tracking-[0.2em] text-[#3B5249]/50 mb-2">Full Name</label>
+                    <label htmlFor="name" className="block text-[10px] font-black uppercase tracking-[0.2em] text-text/50 mb-2">Full Name</label>
                     <input
                         type="text"
                         id="name"
@@ -70,12 +70,12 @@ export default function ContactForm() {
                         required
                         value={formData.name}
                         onChange={handleChange}
-                        className="w-full px-0 py-3 bg-transparent border-b-2 border-[#3B5249]/10 focus:border-[#3B5249] outline-none transition-all text-[#3B5249] font-bold text-lg placeholder:text-[#3B5249]/20"
+                        className="w-full px-0 py-3 bg-transparent border-b-2 border-border/15 focus:border-accent outline-none transition-all text-text font-bold text-lg placeholder:text-text/25"
                         placeholder="Sahil Adhav"
                     />
                 </div>
                 <div>
-                    <label htmlFor="email" className="block text-[10px] font-black uppercase tracking-[0.2em] text-[#3B5249]/50 mb-2">Email Address</label>
+                    <label htmlFor="email" className="block text-[10px] font-black uppercase tracking-[0.2em] text-text/50 mb-2">Email Address</label>
                     <input
                         type="email"
                         id="email"
@@ -83,14 +83,14 @@ export default function ContactForm() {
                         required
                         value={formData.email}
                         onChange={handleChange}
-                        className="w-full px-0 py-3 bg-transparent border-b-2 border-[#3B5249]/10 focus:border-[#3B5249] outline-none transition-all text-[#3B5249] font-bold text-lg placeholder:text-[#3B5249]/20"
+                        className="w-full px-0 py-3 bg-transparent border-b-2 border-border/15 focus:border-accent outline-none transition-all text-text font-bold text-lg placeholder:text-text/25"
                         placeholder="sahil@example.com"
                     />
                 </div>
             </div>
 
             <div>
-                <label htmlFor="subject" className="block text-[10px] font-black uppercase tracking-[0.2em] text-[#3B5249]/50 mb-2">Subject</label>
+                <label htmlFor="subject" className="block text-[10px] font-black uppercase tracking-[0.2em] text-text/50 mb-2">Subject</label>
                 <input
                     type="text"
                     id="subject"
@@ -98,13 +98,13 @@ export default function ContactForm() {
                     required
                     value={formData.subject}
                     onChange={handleChange}
-                    className="w-full px-0 py-3 bg-transparent border-b-2 border-[#3B5249]/10 focus:border-[#3B5249] outline-none transition-all text-[#3B5249] font-bold text-lg placeholder:text-[#3B5249]/20"
+                    className="w-full px-0 py-3 bg-transparent border-b-2 border-border/15 focus:border-accent outline-none transition-all text-text font-bold text-lg placeholder:text-text/25"
                     placeholder="Project Opportunity"
                 />
             </div>
 
             <div>
-                <label htmlFor="message" className="block text-[10px] font-black uppercase tracking-[0.2em] text-[#3B5249]/50 mb-2">Your Message</label>
+                <label htmlFor="message" className="block text-[10px] font-black uppercase tracking-[0.2em] text-text/50 mb-2">Your Message</label>
                 <textarea
                     id="message"
                     name="message"
@@ -112,7 +112,7 @@ export default function ContactForm() {
                     rows={4}
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-0 py-3 bg-transparent border-b-2 border-[#3B5249]/10 focus:border-[#3B5249] outline-none transition-all text-[#3B5249] font-bold text-lg placeholder:text-[#3B5249]/20 resize-none"
+                    className="w-full px-0 py-3 bg-transparent border-b-2 border-border/15 focus:border-accent outline-none transition-all text-text font-bold text-lg placeholder:text-text/25 resize-none"
                     placeholder="Tell me about your project..."
                 />
             </div>
@@ -120,7 +120,7 @@ export default function ContactForm() {
             <button
                 type="submit"
                 disabled={status === 'submitting'}
-                className="w-full py-5 bg-[#3B5249] text-white text-xs font-black uppercase tracking-[0.3em] rounded-2xl hover:bg-[#2D3E35] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-xl shadow-[#3B5249]/20"
+                className="w-full py-5 bg-accent text-on-accent text-xs font-black uppercase tracking-[0.3em] rounded-2xl hover:bg-accent-hover transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-xl shadow-accent/20"
             >
                 {status === 'submitting' ? 'Sending...' : 'Send Message'}
             </button>

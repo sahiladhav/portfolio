@@ -1,37 +1,98 @@
 @import "tailwindcss";
 
-:root {
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
+/* Dark variant driven by data-theme on <html> (set by the no-flash script + toggle) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-  /* Earthy Color Palette */
-  --sage-green: #A8B5A0;
-  --sand: #E8E1D5;
-  --warm-stone: #D4C5A9;
-  --forest-green: #3B5249;
-  --accent-color: #3B5249;
-  /* Forest Green for CTAs */
+/* ------------------------------------------------------------------ */
+/*  Semantic tokens                                                    */
+/*  Light = the warm "earthy" palette. Dark = a warm night register:  */
+/*  deep forest-charcoal grounds, sand/stone text, sage-lifted accent.*/
+/*  Components reference these tokens, never raw hex, so the whole     */
+/*  site flips cleanly and stays intentional in both modes.           */
+/* ------------------------------------------------------------------ */
+:root {
+  /* Page + surfaces */
+  --bg: #e8e1d5;           /* sand — page ground */
+  --bg-alt: #ded3c1;       /* slightly deeper sand for alternating bands */
+  --surface: #ffffff;      /* raised cards / form panel */
+  --surface-2: #f4efe6;    /* subtle raised tint */
+
+  /* Text */
+  --text: #3b5249;         /* forest — primary text */
+  --text-strong: #2d3e35;  /* deepest forest for emphasis */
+
+  /* Accent (CTAs, active states) */
+  --accent: #3b5249;       /* forest */
+  --accent-hover: #2d3e35;
+  --on-accent: #ffffff;    /* text/icon on accent fills */
+
+  /* Feature block — the inverted "dark" section (About) + footer */
+  --feature-bg: #3b5249;   /* forest block */
+  --feature-text: #e8e1d5; /* sand text on it */
+
+  /* Lines + brand hues that stay recognizably themselves */
+  --border: #3b5249;       /* used at low opacity via /nn */
+  --sage: #a8b5a0;
+  --stone: #d4c5a9;
+
+  color-scheme: light;
 }
 
+[data-theme="dark"] {
+  --bg: #171d19;           /* deep forest-charcoal */
+  --bg-alt: #1f2622;       /* raised band */
+  --surface: #232b26;      /* cards sit just above ground */
+  --surface-2: #2a332d;
+
+  --text: #e8e1d5;         /* warm sand text */
+  --text-strong: #f3eee4;
+
+  --accent: #a8b5a0;       /* sage lifts to carry contrast on dark */
+  --accent-hover: #bcc7b4;
+  --on-accent: #171d19;    /* dark text on the light-sage fill */
+
+  --feature-bg: #10140f;   /* the feature block goes deepest, not lighter */
+  --feature-text: #e8e1d5;
+
+  --border: #e8e1d5;       /* hairlines read as warm light at low opacity */
+  --sage: #a8b5a0;
+  --stone: #b9a988;
+
+  color-scheme: dark;
+}
+
+/* Expose tokens as Tailwind colors so utilities like bg-bg, text-text,
+   text-text/70, border-border/10, bg-accent/20 all work and flip. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-accent: var(--accent-color);
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-text-strong: var(--text-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-feature: var(--feature-bg);
+  --color-feature-text: var(--feature-text);
+  --color-border: var(--border);
+  --color-sage: var(--sage);
+  --color-stone: var(--stone);
   --font-sans: var(--font-inter);
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
-  scroll-snap-type: y mandatory;
-  /* Offset for header */
 }
 
 body {
-  background: var(--sand);
-  color: var(--forest-green);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  /* Smooth the cross-fade when the theme flips */
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 @layer utilities {
@@ -56,7 +117,6 @@ body {
     line-height: 1.1;
     letter-spacing: -0.02em;
     font-weight: 800;
-    /* Matching the bold look in the reference */
   }
 
   .text-display {
@@ -64,14 +124,14 @@ body {
     line-height: 1.4;
     letter-spacing: -0.01em;
     font-weight: 500;
-    /* Regular/Medium weight for secondary text */
   }
 
+  /* Frosted header — tint follows the page ground in both themes */
   .glass-panel {
-    background: rgba(255, 255, 255, 0.6);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
   }
 
   .section-container {
@@ -80,7 +140,6 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    scroll-snap-align: start;
   }
 
   .perspective-1000 {
