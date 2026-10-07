@@ -18,7 +18,7 @@ export interface Project {
 
 export const portfolioData = {
     profileImage: "/images/ProfileImage.jpg", // Add your image to public/images/ProfileImage.jpg
-    resumeUrl: "https://drive.google.com/file/d/117bXu0bI0lZyFGVzSTPkunNHjJVR05kb/view?usp=share_link", // Add your resume to public/Resume_of_Sahil_Adhav.pdf
+    resumeUrl: "/Sahil_Adhav_Resume.pdf",
     projects: [
         {
             id: 5,
@@ -229,7 +229,7 @@ export const portfolioData = {
             },
             {
                 platform: "Resume",
-                url: "https://drive.google.com/file/d/117bXu0bI0lZyFGVzSTPkunNHjJVR05kb/view?usp=share_link",
+                url: "/Sahil_Adhav_Resume.pdf",
             }
         ]
     },
