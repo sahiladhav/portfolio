@@ -28,9 +28,10 @@
 
   /* Highlight — terracotta. The one warm counterpoint to forest/sage.
      Use sparingly (primary CTA, eyebrows, active indicators) so it stays
-     the thing the eye lands on. #a64a22 keeps ~4.6:1 on sand. */
-  --highlight: #a64a22;
-  --highlight-hover: #8c3d1b;
+     the thing the eye lands on. Saturated enough to read as a clear
+     signal against forest/sage; white text on it is ~4.7:1. */
+  --highlight: #c2501f;
+  --highlight-hover: #a8431a;
   --on-highlight: #ffffff;
 
   /* Feature block — the inverted "dark" section (About) + footer */
@@ -58,8 +59,8 @@
   --accent-hover: #bcc7b4;
   --on-accent: #171d19;    /* dark text on the light-sage fill */
 
-  --highlight: #d9825b;    /* terracotta lifts to stay warm + legible on charcoal */
-  --highlight-hover: #e59670;
+  --highlight: #e8875a;    /* terracotta lifts to stay warm + legible on charcoal */
+  --highlight-hover: #f09a70;
   --on-highlight: #171d19;
 
   --feature-bg: #10140f;   /* the feature block goes deepest, not lighter */

@@ -138,7 +138,7 @@ export default function Home() {
             transition={{ duration: 1 }}
             className="mb-16"
           >
-            <h2 className="text-display mb-6">MY JOURNEY</h2>
+            <h2 className="text-display mb-6 after:block after:w-10 after:h-[3px] after:mt-3 after:rounded-full after:bg-highlight">MY JOURNEY</h2>
             <p className="text-lg md:text-xl font-light leading-relaxed max-w-3xl opacity-80">
               {portfolioData.about.bio}
             </p>
@@ -155,7 +155,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-display text-text"
+            className="text-display text-text after:block after:w-10 after:h-[3px] after:mt-3 after:mb-3 after:rounded-full after:bg-highlight"
           >
             FEATURED PROJECTS
           </motion.h2>
@@ -181,7 +181,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="mb-12"
           >
-            <h2 className="text-display text-text mb-4">TECHNICAL TOOLKIT</h2>
+            <h2 className="text-display text-text mb-4 after:block after:w-10 after:h-[3px] after:mt-3 after:rounded-full after:bg-highlight">TECHNICAL TOOLKIT</h2>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -242,7 +242,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="mb-12"
           >
-            <h2 className="text-display text-text mb-4">BEYOND THE WORKSPACE</h2>
+            <h2 className="text-display text-text mb-4 after:block after:w-10 after:h-[3px] after:mt-3 after:rounded-full after:bg-highlight">BEYOND THE WORKSPACE</h2>
           </motion.div>
 
           <Interests />
