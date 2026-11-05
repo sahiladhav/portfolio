@@ -197,10 +197,28 @@ export default function Home() {
                 <h3 className="text-xl font-bold text-text mb-6 uppercase tracking-widest">
                   {section.category}
                 </h3>
-                <div className="grid grid-cols-2 lg:grid-cols-3 gap-y-4 gap-x-6">
-                  {section.items.map((skill) => {
+                {(() => {
+                  const hasIcon = (s: (typeof section.items)[number]) =>
+                    typeof s !== 'string' && 'icon' in s && !!s.icon;
+                  const iconItems = section.items.filter(hasIcon);
+                  const textItems = section.items.filter((s) => !hasIcon(s));
+                  // Mixed groups (e.g. Product & AI): logos sit together in one top row,
+                  // concept skills flow in the grid beneath.
+                  const isMixed = iconItems.length > 0 && textItems.length > 0;
+                  const groups = isMixed
+                    ? [
+                        { key: 'logos', items: iconItems, className: 'flex flex-wrap gap-y-3 gap-x-6 mb-5 pb-5 border-b border-border/10' },
+                        { key: 'text', items: textItems, className: 'grid grid-cols-2 lg:grid-cols-3 gap-y-4 gap-x-6' },
+                      ]
+                    : [{ key: 'all', items: section.items, className: 'grid grid-cols-2 lg:grid-cols-3 gap-y-4 gap-x-6' }];
+
+                  return groups.map((group) => (
+                <div key={group.key} className={group.className}>
+                  {group.items.map((skill) => {
                     const skillName = typeof skill === 'string' ? skill : skill.name;
-                    const skillIcon = typeof skill !== 'string' ? skill.icon : null;
+                    const skillIcon = typeof skill !== 'string' && 'icon' in skill ? skill.icon : null;
+                    // Black single-colour logos (e.g. Cursor, Codex) get inverted on the dark theme
+                    const isMono = typeof skill !== 'string' && 'mono' in skill && skill.mono;
 
                     return (
                       <div
@@ -212,7 +230,7 @@ export default function Home() {
                             <img
                               src={skillIcon.startsWith('/') ? skillIcon : `https://cdn.simpleicons.org/${skillIcon}`}
                               alt=""
-                              className="w-full h-full object-contain opacity-90 group-hover/skill:opacity-100 transition-opacity"
+                              className={`w-full h-full object-contain opacity-90 group-hover/skill:opacity-100 transition-opacity ${isMono ? 'dark:invert' : ''}`}
                               onError={(e) => {
                                 e.currentTarget.style.display = 'none';
                                 e.currentTarget.parentElement!.style.display = 'none';
@@ -227,6 +245,8 @@ export default function Home() {
                     );
                   })}
                 </div>
+                  ));
+                })()}
               </motion.div>
             ))}
           </div>

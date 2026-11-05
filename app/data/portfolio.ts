@@ -150,29 +150,21 @@ export const portfolioData = {
     },
     skills: [
         {
-            category: "Processes",
+            category: "Product & AI",
             items: [
-                { name: "Lean/5S" },
-                { name: "Six Sigma (DMAIC)" },
-                { name: "Kaizen" },
-                { name: "VSM" },
-                { name: "Kanban" },
-                { name: "Supply Chain Planning" },
-                { name: "SOPs" }
-            ]
-        },
-        {
-            category: "Product",
-            items: [
+                { name: "Claude Code", icon: "claude" },
+                { name: "Codex", icon: "/logos/codex.svg", mono: true },
+                { name: "Cursor", icon: "cursor", mono: true },
+                { name: "Gemini 2.5 Flash", icon: "googlegemini" },
                 { name: "PRDs" },
-                { name: "User Stories & Epics" },
-                { name: "Funnel & Conversion Analysis" },
-                { name: "A/B Test Design" },
-                { name: "Success Metrics & Instrumentation" },
-                { name: "Roadmapping" },
-                { name: "Stakeholder Alignment" },
-                { name: "Go-to-Market (GTM)" },
-                { name: "Competitive Analysis" }
+                { name: "A/B Testing" },
+                { name: "LLM Evals" },
+                { name: "RAG" },
+                { name: "Prompt Engineering" },
+                { name: "Structured Output (JSON)" },
+                { name: "Long-Context Processing" },
+                { name: "Output Guardrails" },
+                { name: "Agentic Workflows" }
             ]
         },
         {
@@ -200,13 +192,13 @@ export const portfolioData = {
         {
             category: "Tools",
             items: [
-                { name: "ServiceNow" },
+                { name: "ServiceNow", icon: "/logos/servicenow.svg" },
                 { name: "GTM", icon: "googletagmanager" },
                 { name: "Jira", icon: "jira" },
                 { name: "Confluence", icon: "confluence" },
-                { name: "VS Code" },
-                { name: "Azure" },
-                { name: "Outlook" }
+                { name: "VS Code", icon: "/logos/vscode.svg" },
+                { name: "Azure", icon: "/logos/azure.svg" },
+                { name: "Outlook", icon: "/logos/outlook.svg" }
             ]
         }
     ],
@@ -241,7 +233,7 @@ export const portfolioData = {
             { name: "Cricket", icon: "🏏", image: "/images/interests/sports/cricket.png" }
         ],
         media: [
-            { title: "Zindagi Na Milegi Dobara", type: "Movie", image: "/images/interests/media/znmd.png" },
+            { title: "Mad Men", type: "Series", image: "/images/interests/media/mad-men.png" },
             { title: "Goodfellas", type: "Movie", image: "/images/interests/media/goodfellas.png" },
             { title: "Breaking Bad", type: "Series", image: "/images/interests/media/breaking-bad.png" },
             { title: "Better Call Saul", type: "Series", image: "/images/interests/media/better-call-saul.jpg" }
