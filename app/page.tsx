@@ -63,15 +63,15 @@ export default function Home() {
             className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-8 order-last lg:order-first"
           >
             <div className="space-y-3">
-              <p className="text-xs md:text-sm font-bold uppercase tracking-[0.3em] text-text/50">
+              <p className="text-xs md:text-sm font-bold uppercase tracking-[0.3em] text-highlight">
                 Portfolio
               </p>
               <h1 className="text-[3.25rem] md:text-[4.5rem] lg:text-[5.5rem] font-bold text-text leading-[0.95] tracking-tight">
-                Sahil Adhav
+                Sahil Adhav<span className="text-highlight">.</span>
               </h1>
               <div className="text-[1.25rem] md:text-[1.5rem] lg:text-[1.75rem] text-text/80 font-medium pt-1">
                 Aspiring <span className="font-bold text-text">{displayedText}</span>
-                <span className="w-1 h-6 bg-text inline-block ml-1 animate-pulse align-middle" />
+                <span className="w-1 h-6 bg-highlight inline-block ml-1 animate-pulse align-middle" />
               </div>
             </div>
 
@@ -83,7 +83,7 @@ export default function Home() {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2 w-full">
               <a
                 href="#projects"
-                className="px-8 py-3.5 bg-accent text-on-accent font-bold rounded-lg hover:bg-accent-hover transition-all shadow-lg text-[14px]"
+                className="px-8 py-3.5 bg-highlight text-on-highlight font-bold rounded-lg hover:bg-highlight-hover transition-all shadow-lg shadow-highlight/20 text-[14px]"
               >
                 View My Work
               </a>

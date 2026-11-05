@@ -26,6 +26,13 @@
   --accent-hover: #2d3e35;
   --on-accent: #ffffff;    /* text/icon on accent fills */
 
+  /* Highlight — terracotta. The one warm counterpoint to forest/sage.
+     Use sparingly (primary CTA, eyebrows, active indicators) so it stays
+     the thing the eye lands on. #a64a22 keeps ~4.6:1 on sand. */
+  --highlight: #a64a22;
+  --highlight-hover: #8c3d1b;
+  --on-highlight: #ffffff;
+
   /* Feature block — the inverted "dark" section (About) + footer */
   --feature-bg: #3b5249;   /* forest block */
   --feature-text: #e8e1d5; /* sand text on it */
@@ -51,6 +58,10 @@
   --accent-hover: #bcc7b4;
   --on-accent: #171d19;    /* dark text on the light-sage fill */
 
+  --highlight: #d9825b;    /* terracotta lifts to stay warm + legible on charcoal */
+  --highlight-hover: #e59670;
+  --on-highlight: #171d19;
+
   --feature-bg: #10140f;   /* the feature block goes deepest, not lighter */
   --feature-text: #e8e1d5;
 
@@ -73,6 +84,9 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-on-accent: var(--on-accent);
+  --color-highlight: var(--highlight);
+  --color-highlight-hover: var(--highlight-hover);
+  --color-on-highlight: var(--on-highlight);
   --color-feature: var(--feature-bg);
   --color-feature-text: var(--feature-text);
   --color-border: var(--border);

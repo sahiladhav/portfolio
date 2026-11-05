@@ -48,7 +48,7 @@ function ProjectSlideshow({ images, title }: { images: string[], title: string }
                             key={idx}
                             onClick={() => setCurrentIndex(idx)}
                             aria-label={`Show image ${idx + 1}`}
-                            className={`h-1 rounded-full transition-all duration-300 ${idx === currentIndex ? 'w-8 bg-accent' : 'w-2 bg-text/20 hover:bg-text/40'}`}
+                            className={`h-1 rounded-full transition-all duration-300 ${idx === currentIndex ? 'w-8 bg-highlight' : 'w-2 bg-text/20 hover:bg-text/40'}`}
                         />
                     ))}
                 </div>
@@ -124,7 +124,7 @@ export default function ProjectGrid() {
                             </h3>
 
                             {/* Active marker */}
-                            <div className={`mt-3 h-0.5 rounded-full transition-all duration-300 ${isActive ? 'w-10 bg-accent' : 'w-0 bg-transparent'}`} />
+                            <div className={`mt-3 h-0.5 rounded-full transition-all duration-300 ${isActive ? 'w-10 bg-highlight' : 'w-0 bg-transparent'}`} />
                         </motion.button>
                     );
                 })}

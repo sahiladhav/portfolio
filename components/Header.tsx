@@ -12,16 +12,16 @@ export default function Header() {
                 </Link>
 
                 <div className="flex items-center gap-6 md:gap-10">
-                    <a href="#about" className="hidden sm:inline text-sm font-semibold uppercase tracking-widest text-text/70 hover:text-text transition-colors">
+                    <a href="#about" className="hidden sm:inline text-sm font-semibold uppercase tracking-widest text-text/70 hover:text-highlight transition-colors">
                         About
                     </a>
-                    <a href="#projects" className="hidden sm:inline text-sm font-semibold uppercase tracking-widest text-text/70 hover:text-text transition-colors">
+                    <a href="#projects" className="hidden sm:inline text-sm font-semibold uppercase tracking-widest text-text/70 hover:text-highlight transition-colors">
                         Projects
                     </a>
-                    <a href="#skills" className="hidden sm:inline text-sm font-semibold uppercase tracking-widest text-text/70 hover:text-text transition-colors">
+                    <a href="#skills" className="hidden sm:inline text-sm font-semibold uppercase tracking-widest text-text/70 hover:text-highlight transition-colors">
                         Skills
                     </a>
-                    <a href="#contact" className="hidden sm:inline text-sm font-semibold uppercase tracking-widest text-text/70 hover:text-text transition-colors">
+                    <a href="#contact" className="hidden sm:inline text-sm font-semibold uppercase tracking-widest text-text/70 hover:text-highlight transition-colors">
                         Contact
                     </a>
                     <ThemeToggle />
