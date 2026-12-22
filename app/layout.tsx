@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
+import SiteAnalytics from "@/components/SiteAnalytics";
 import "./globals.css";
 
 const inter = Inter({
@@ -31,7 +31,7 @@ export default function RootLayout({
         className={`${inter.variable} antialiased min-h-screen flex flex-col`}
       >
         {children}
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );
